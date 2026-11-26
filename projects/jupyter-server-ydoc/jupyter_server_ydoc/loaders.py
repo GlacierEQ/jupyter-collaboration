@@ -4,11 +4,11 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Callable, Coroutine
+from http import HTTPStatus
 from logging import Logger, getLogger
 from time import time
-from typing import Any, Callable, Coroutine
-from tornado.web import HTTPError
-from http import HTTPStatus
+from typing import Any
 
 from jupyter_server.services.contents.manager import (
     AsyncContentsManager,
@@ -16,6 +16,7 @@ from jupyter_server.services.contents.manager import (
 )
 from jupyter_server.utils import ensure_async
 from jupyter_server_fileid.manager import BaseFileIdManager
+from tornado.web import HTTPError
 
 from .utils import OutOfBandChanges
 
@@ -50,6 +51,9 @@ class FileLoader:
 
         self._watcher = asyncio.create_task(self._watch_file()) if self._poll_interval else None
         self.last_modified = None
+        self._outofband = False
+        self.deleted = False
+        self._detached_path: str | None = None
         self._current_path = self.path
 
     @property
@@ -62,7 +66,13 @@ class FileLoader:
         """
         The file path.
         """
+        if self._detached_path is not None:
+            return self._detached_path
         path = self._file_id_manager.get_path(self.file_id)
+        if path is None and hasattr(self, "_current_path"):
+            # File-ID managers may remove the mapping when the file disappears.
+            # Retain its last path so the missing file can still be reported.
+            return self._current_path
         if path is None:
             raise RuntimeError(f"No path found for file ID '{self.file_id}'")
         return path
@@ -86,7 +96,7 @@ class FileLoader:
             try:
                 await self._watcher
             except asyncio.CancelledError:
-                self._log.info(f"file watcher for '{self.file_id}' is cancelled now")
+                self._log.info(f"File watcher for '{self.file_id}' was cancelled")
 
     def observe(
         self,
@@ -116,7 +126,9 @@ class FileLoader:
         if id in self._filepath_subscriptions.keys():
             del self._filepath_subscriptions[id]
 
-    async def load_content(self, format: str, file_type: str) -> dict[str, Any]:
+    async def load_content(
+        self, format: str, file_type: str, *, require_hash: bool = False
+    ) -> dict[str, Any]:
         """
         Load the content of the file.
 
@@ -130,7 +142,13 @@ class FileLoader:
         """
         async with self._lock:
             model = await ensure_async(
-                self._contents_manager.get(self.path, format=format, type=file_type, content=True)
+                self._contents_manager.get(
+                    self.path,
+                    format=format,
+                    type=file_type,
+                    content=True,
+                    require_hash=require_hash,
+                )
             )
             if (
                 file_type == "file"
@@ -143,12 +161,19 @@ class FileLoader:
             self.last_modified = model["last_modified"]
             return model
 
+    async def acknowledge_reload(self) -> None:
+        """Allow saves after disk content was successfully applied to the room."""
+        async with self._lock:
+            self._outofband = False
+            self.deleted = False
+
     async def maybe_save_content(self, model: dict[str, Any]) -> dict[str, Any] | None:
         """
         Save the content of the file.
 
             Parameters:
-                model (dict): A dictionary with format, type, last_modified, and content of the file.
+                model (dict): A dictionary with format, type, last_modified,
+                    and content of the file.
 
             Raises:
                 OutOfBandChanges: if the file was modified at a latter time than the model
@@ -157,27 +182,29 @@ class FileLoader:
             If there is changes on disk, this method will raise an OutOfBandChanges exception.
         """
         async with self._lock:
+            if self._detached_path is not None:
+                raise OutOfBandChanges
             path = self.path
             if model["type"] not in {"directory", "file", "notebook"}:
                 # fall back to file if unknown type, the content manager only knows
                 # how to handle these types
                 model["type"] = "file"
 
-            m = await ensure_async(
-                self._contents_manager.get(
-                    path, format=model["format"], type=model["type"], content=False
-                )
+            m = await self._get_disk_model(
+                path, format=model["format"], type=model["type"], content=False
             )
+            if m is None:
+                raise OutOfBandChanges
             # Skip saving if file is not writable
             if not m["writable"]:
                 return None
 
-            if self.last_modified == m["last_modified"]:
+            if not self._outofband and self.last_modified == m["last_modified"]:
                 self._log.info("Saving file: %s", path)
                 # saving is shielded so that it cannot be cancelled
                 # otherwise it could corrupt the file
                 done_saving = asyncio.Event()
-                task = asyncio.create_task(self._save_content(model, done_saving))
+                task = asyncio.create_task(self._save_content(model, done_saving, path))
                 saved_model = None
                 try:
                     saved_model = await asyncio.shield(task)
@@ -187,27 +214,111 @@ class FileLoader:
                 return saved_model
             else:
                 # file changed on disk, raise an error
-                self.last_modified = m["last_modified"]
+                self._outofband = True
                 raise OutOfBandChanges
 
+    async def has_outofband_content(self, model: dict[str, Any]) -> bool:
+        """Check disk content without applying it or creating another file."""
+        async with self._lock:
+            if self._detached_path is not None:
+                # Preserve the session, but refresh whether its former path exists.
+                await self._get_disk_model(self.path, content=False)
+                return True
+            self._outofband = True
+            disk = await self._get_disk_model(
+                self.path, format=model["format"], type=model["type"], content=True
+            )
+            if disk is None:
+                return True
+            content = disk["content"]
+            if model["type"] == "file" and isinstance(content, str):
+                content = content.replace("\r\n", "\n")
+            if model["type"] == "notebook":
+                # YNotebook adds these defaults on load. Compare the same defaults
+                # without changing the disk content or the shared snapshot.
+                content = self._notebook_with_metadata_defaults(content)
+                model = {
+                    **model,
+                    "content": self._notebook_with_metadata_defaults(model["content"]),
+                }
+            if content == model["content"]:
+                self.last_modified = disk["last_modified"]
+                self._outofband = False
+                return False
+            return True
+
+    @staticmethod
+    def _notebook_with_metadata_defaults(content: dict[str, Any]) -> dict[str, Any]:
+        metadata = dict(content.get("metadata", {}))
+        metadata.setdefault("language_info", {"name": ""})
+        metadata.setdefault("kernelspec", {"name": "", "display_name": ""})
+        return {**content, "metadata": metadata}
+
+    async def _get_disk_model(self, path: str, **kwargs: Any) -> dict[str, Any] | None:
+        """Treat disappearance of a previously loaded file as an external change."""
+        try:
+            model = await ensure_async(self._contents_manager.get(path, **kwargs))
+        except HTTPError as error:
+            if error.status_code != HTTPStatus.NOT_FOUND or self.last_modified is None:
+                raise
+            self.deleted = True
+            self._outofband = True
+            return None
+        self.deleted = False
+        return model
+
+    async def detach(self) -> None:
+        """Let new clients open the disk version without changing this session.
+
+        Existing clients retain their room ID and in-memory document. Removing
+        its path index gives the disk version a fresh ID on its next open.
+        """
+        async with self._lock:
+            if self._detached_path is None:
+                path = self.path
+                if self._file_id_manager.get_id(path) == self.file_id:
+                    self._file_id_manager.delete(path)
+                self._detached_path = path
+                self._outofband = True
+
     async def _save_content(
-        self, model: dict[str, Any], done_saving: asyncio.Event
+        self, model: dict[str, Any], done_saving: asyncio.Event, path: str
     ) -> dict[str, Any]:
         try:
-            m = await ensure_async(self._contents_manager.save(model, self.path))
-            self.last_modified = m["last_modified"]
-            # TODO, get rid of the extra `get` here once upstream issue:
-            # https://github.com/jupyter-server/jupyter_server/issues/1453 is resolved
-            model_with_hash = await ensure_async(
-                self._contents_manager.get(
-                    self.path,
-                    content=False,
-                    require_hash=True,
-                )
-            )
-            return {**m, "hash": model_with_hash["hash"]}
+            try:
+                return await self._save_content_at_path(model, path)
+            except Exception as save_error:
+                # The file may have been renamed after the metadata check in
+                # maybe_save_content but before the save reached the contents
+                # manager. Retry only if the stable file ID now resolves to a
+                # different path; errors for deleted files must still surface.
+                try:
+                    new_path = self.path
+                except Exception:
+                    # Deleting a file also removes its file ID. Do not replace
+                    # the original contents manager error with the path lookup
+                    # failure in that case.
+                    raise save_error from None
+                if new_path == path:
+                    raise
+                self._log.info("File moved while saving: %s -> %s; retrying", path, new_path)
+                return await self._save_content_at_path(model, new_path)
         finally:
             done_saving.set()
+
+    async def _save_content_at_path(self, model: dict[str, Any], path: str) -> dict[str, Any]:
+        m = await ensure_async(self._contents_manager.save(model, path))
+        self.last_modified = m["last_modified"]
+        # TODO, get rid of the extra `get` here once upstream issue:
+        # https://github.com/jupyter-server/jupyter_server/issues/1453 is resolved
+        model_with_hash = await ensure_async(
+            self._contents_manager.get(
+                path,
+                content=False,
+                require_hash=True,
+            )
+        )
+        return {**m, "hash": model_with_hash["hash"]}
 
     async def _watch_file(self) -> None:
         """
@@ -246,7 +357,10 @@ class FileLoader:
                             errors_duration = time() - consecutive_errors_started
                             if errors_duration > self._stop_poll_on_errors_after:
                                 self._log.warning(
-                                    "Stopping watching file due to consecutive errors over %s seconds: %s",
+                                    (
+                                        "Stopping watching file due to consecutive "
+                                        "errors over %s seconds: %s"
+                                    ),
                                     self._stop_poll_on_errors_after,
                                     self.path,
                                 )
@@ -274,18 +388,31 @@ class FileLoader:
         do_notify = False
         filepath_change = False
         async with self._lock:
+            if self._detached_path is not None:
+                was_deleted = self.deleted
+                await self._get_disk_model(self.path, content=False)
+                # Detached rooms never reload or detach the new disk session.
+                # Only existence changes need a new notification.
+                if self.deleted == was_deleted:
+                    return
+                do_notify = True
             path = self.path
             if self._current_path != path:
                 self._current_path = path
                 filepath_change = True
 
             # Get model metadata; format and type are not need
-            model = await ensure_async(self._contents_manager.get(path, content=False))
+            model = await self._get_disk_model(path, content=False)
 
-            if self.last_modified is not None and self.last_modified < model["last_modified"]:
+            if (
+                model is None
+                or self._outofband
+                or (self.last_modified is not None and self.last_modified != model["last_modified"])
+            ):
                 do_notify = True
-
-            self.last_modified = model["last_modified"]
+                self._outofband = True
+            else:
+                self.last_modified = model["last_modified"]
 
         if filepath_change:
             # Notify filepath change
@@ -295,7 +422,7 @@ class FileLoader:
         if do_notify:
             # Notify out-of-band change
             # callbacks will load the file content, thus release the lock before calling them
-            for callback in self._subscriptions.values():
+            for callback in tuple(self._subscriptions.values()):
                 await callback()
 
 
@@ -313,7 +440,8 @@ class FileLoaderMapping:
         Args:
             settings: Server settings
             log: [optional] Server log; default to local logger
-            file_poll_interval: [optional] Interval between room notification; default the loader won't poll
+            file_poll_interval: [optional] Interval between room
+                notification; default the loader won't poll
         """
         self._settings = settings
         self.__dict: dict[str, FileLoader] = {}

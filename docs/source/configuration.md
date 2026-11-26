@@ -25,6 +25,14 @@ looses connection and goes offline for a while. You should never have to touch i
 fine to just ignore it, including in your version control system (don't commit this file). If
 you happen to delete it, there shouldn't be any serious consequence either.
 
+A second file, `collaboration_sessions.json`, is created inside a `.jupyter` directory under
+the server's root directory (`ServerApp.root_dir`, which defaults to the directory where
+JupyterLab was launched). It records recent collaboration session IDs so the backend can
+detect when a client is reconnecting after a server restart or version change, and prompt for
+a reload when the session can no longer be resumed safely. Like the YStore database, it is
+safe to ignore in version control and safe to delete (clients will simply be asked to reload
+on next connect).
+
 There are a number of settings that you can change:
 
 ```bash
@@ -44,8 +52,22 @@ jupyter lab --YDocExtension.file_poll_interval=2
 # If None, the document will be kept in memory forever.
 jupyter lab --YDocExtension.document_cleanup_delay=100
 
+# Whether documents loaded from disk should be streamed progressively (default: False).
+jupyter lab --YDocExtension.document_load_progressively=True
+
+# Delay notebook outputs larger than this size in MB during progressive loading (default: 100).
+# If None, outputs are loaded with the inputs.
+jupyter lab --YDocExtension.notebook_output_delay_threshold_mb=50
+
 # The YStore class to use for storing Y updates (default: JupyterSQLiteYStore).
 jupyter lab --YDocExtension.ystore_class=pycrdt.store.TempFileYStore
+
+# Relocate the YStore SQLite database (default: '.jupyter_ystore.db' in the launch directory).
+jupyter lab --SQLiteYStore.db_path=/path/to/ystore.db
+
+# Relocate the collaboration session store
+# (default: '<server_root_dir>/.jupyter/collaboration_sessions.json').
+jupyter lab --YDocExtension.session_store_path=/path/to/sessions.json
 ```
 
 There is an experimental feature that is currently only supported by the
@@ -65,3 +87,52 @@ pip install "jupyterlab>=4.2.0b0"
 pip install "jupyverse[jupyterlab, auth]>=0.4.2"
 jupyverse --set kernels.require_yjs=true --set jupyterlab.server_side_execution=true
 ```
+
+## Files changed on disk
+
+The server-wide setting `YDocExtension.behavior_on_external_change` controls how
+external changes are handled. It accepts:
+
+- `"overwrite"` (default): replace the shared **in-memory content with disk content**
+  for all collaborators. The file keeps its ID, and the
+  editor updates without a notice.
+- `"ask"`: preserve each existing session's content, give the disk version a new
+  file ID, and show a notice with resolution choices.
+
+To enable resolution choices for every collaborator, configure
+`jupyter_server_config.py` and restart the server:
+
+```python
+c.YDocExtension.behavior_on_external_change = "ask"
+```
+
+Or start the server with:
+
+```bash
+jupyter lab --YDocExtension.behavior_on_external_change=ask
+```
+
+Deleted or unreadable files preserve current content and show a notice in either
+mode, since there is no disk content to reload. This server policy is independent
+of the per-user `autoReload` setting, which only applies in `"ask"` mode.
+
+The following choices apply when content is preserved:
+
+When an external program changes an open collaborative file, a notice appears
+above every view of the document. You can
+continue editing while deciding whether to **Load from
+disk**, **Save to original file**, **Save As…**, or **Close tab**. **Save to original
+file** replaces the disk content with your current content. Saving with Ctrl-S asks whether to replace
+the original file's disk content or save your current content under a new name.
+Canceling keeps the notice and your current content.
+
+For notebooks, **Show diff** opens the existing notebook diff viewer to compare
+current editor content with the disk version. Diff is unavailable
+when the file was deleted.
+
+Choosing **Load from disk** immediately replaces your current content with the
+disk version. To reload automatically on future external changes, open the Settings
+Editor under **Collaborative documents**, using **Automatically load files changed on
+disk** (`autoReload`, disabled by default). Enabling it replaces your current
+content on future external changes. Deleted files still show a notice, since
+there is no disk version to load.

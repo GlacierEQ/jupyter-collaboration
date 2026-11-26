@@ -4,11 +4,467 @@ All notable changes to this project will be documented in this file.
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
-## 4.2.0
+## 5.1.0alpha2
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@5.1.0-alpha.1...30fcfbae4bbd316cd77b0f088550dec33431cd3d))
+
+### Enhancements made
+
+- refactor: share document loading timeout and retry dialog [#639](https://github.com/jupyterlab/jupyter-collaboration/pull/639) ([@davidbrochart](https://github.com/davidbrochart), [@trungleduc](https://github.com/trungleduc))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-11-04&to=2026-11-16&type=c))
+
+@davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-11-04..2026-11-16&type=Issues)) | @trungleduc ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Atrungleduc+updated%3A2026-11-04..2026-11-16&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
+## 5.1.0alpha1
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@5.1.0-alpha.0...5128969d6032980c5fe1f08586d2c3ec5efae6de))
+
+### Enhancements made
+
+- refactor: share external-change document view integration [#638](https://github.com/jupyterlab/jupyter-collaboration/pull/638) ([@davidbrochart](https://github.com/davidbrochart))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-10-26&to=2026-11-04&type=c))
+
+@davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-10-26..2026-11-04&type=Issues))
+
+## 5.1.0alpha0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@5.0.4...1b13e74319dba22984e704b39fe0c04af929fa42))
+
+### Enhancements made
+
+- Follow out-of-band changes by default, rework UI [#637](https://github.com/jupyterlab/jupyter-collaboration/pull/637) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski), [@martinRenou](https://github.com/martinRenou))
+- Allow saving current document when out-of-band changes [#631](https://github.com/jupyterlab/jupyter-collaboration/pull/631) ([@davidbrochart](https://github.com/davidbrochart))
+
+### Maintenance and upkeep improvements
+
+- Drop Python 3.10 and add Python 3.15 [#634](https://github.com/jupyterlab/jupyter-collaboration/pull/634) ([@davidbrochart](https://github.com/davidbrochart))
+- Ship the cursor pill styles as plain CSS [#628](https://github.com/jupyterlab/jupyter-collaboration/pull/628) ([@arjxn-py](https://github.com/arjxn-py), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Fix binder build [#624](https://github.com/jupyterlab/jupyter-collaboration/pull/624) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-09-20&to=2026-10-26&type=c))
+
+@arjxn-py ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Aarjxn-py+updated%3A2026-09-20..2026-10-26&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-09-20..2026-10-26&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-09-20..2026-10-26&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2026-09-20..2026-10-26&type=Issues))
+
+## 5.0.4
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@5.0.3...3a303205e9cbf7e11fd0a1af44f7263296335b40))
+
+### Enhancements made
+
+- Improve Collaborative Cursor UI [#623](https://github.com/jupyterlab/jupyter-collaboration/pull/623) ([@arjxn-py](https://github.com/arjxn-py), [@SylvainCorlay](https://github.com/SylvainCorlay), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski), [@martinRenou](https://github.com/martinRenou))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-09-10&to=2026-09-20&type=c))
+
+@arjxn-py ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Aarjxn-py+updated%3A2026-09-10..2026-09-20&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-09-10..2026-09-20&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-09-10..2026-09-20&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2026-09-10..2026-09-20&type=Issues)) | @SylvainCorlay ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ASylvainCorlay+updated%3A2026-09-10..2026-09-20&type=Issues))
+
+## 5.0.3
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@5.0.2...32e84aa3363e3dd58b5d5a61a74542e34e967ad9))
+
+### Enhancements made
+
+- Make `errorReason` required to show exact reason to client [#622](https://github.com/jupyterlab/jupyter-collaboration/pull/622) ([@nakul-py](https://github.com/nakul-py), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski), [@martinRenou](https://github.com/martinRenou))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-08-25&to=2026-09-10&type=c))
+
+@davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-08-25..2026-09-10&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-08-25..2026-09-10&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2026-08-25..2026-09-10&type=Issues)) | @nakul-py ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Anakul-py+updated%3A2026-08-25..2026-09-10&type=Issues))
+
+## 5.0.2
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@5.0.1...40e29c19bc77af2fafea63e57d1549b299aaf1a5))
+
+### Enhancements made
+
+- Export components from `collaboration` package [#619](https://github.com/jupyterlab/jupyter-collaboration/pull/619) ([@martinRenou](https://github.com/martinRenou), [@davidbrochart](https://github.com/davidbrochart))
+
+### Bugs fixed
+
+- Fix file rename [#618](https://github.com/jupyterlab/jupyter-collaboration/pull/618) ([@davidbrochart](https://github.com/davidbrochart), [@djangoliv](https://github.com/djangoliv))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-08-24&to=2026-08-25&type=c))
+
+@davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-08-24..2026-08-25&type=Issues)) | @djangoliv ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adjangoliv+updated%3A2026-08-24..2026-08-25&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2026-08-24..2026-08-25&type=Issues))
+
+## 5.0.1
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@5.0.0...786cc3366e6a579b23e93d0663edc25c0974d2fe))
+
+### Bugs fixed
+
+- Fix file rename [#617](https://github.com/jupyterlab/jupyter-collaboration/pull/617) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-08-03&to=2026-08-24&type=c))
+
+@davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-08-03..2026-08-24&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-08-03..2026-08-24&type=Issues))
+
+## 5.0.0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@4.4.0...11e5ef437e01c12c493735efb894dc4ac01c27c2))
+
+### Enhancements made
+
+- Use jupyter-ydoc's `aset_progressively` [#607](https://github.com/jupyterlab/jupyter-collaboration/pull/607) ([@davidbrochart](https://github.com/davidbrochart), [@MUFFANUJ](https://github.com/MUFFANUJ), [@krassowski](https://github.com/krassowski))
+- Show dialog when document initialization times out [#596](https://github.com/jupyterlab/jupyter-collaboration/pull/596) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Add a "Show diff" option when an unresolvable conflict is detected on out of band change [#589](https://github.com/jupyterlab/jupyter-collaboration/pull/589) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart), [@jtpio](https://github.com/jtpio), [@martinRenou](https://github.com/martinRenou), [@trungleduc](https://github.com/trungleduc))
+- Reduce noisy monitor logs [#588](https://github.com/jupyterlab/jupyter-collaboration/pull/588) ([@Darshan808](https://github.com/Darshan808), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Configurable `session_store_path` [#586](https://github.com/jupyterlab/jupyter-collaboration/pull/586) ([@jtpio](https://github.com/jtpio), [@Darshan808](https://github.com/Darshan808), [@davidbrochart](https://github.com/davidbrochart))
+
+### Bugs fixed
+
+- Start serving WebSocket after document initialization [#603](https://github.com/jupyterlab/jupyter-collaboration/pull/603) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Do not crash on out of band change when room is disconnected and ystore deleted (or no-op) [#584](https://github.com/jupyterlab/jupyter-collaboration/pull/584) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+
+### Maintenance and upkeep improvements
+
+- Fix mypy [#614](https://github.com/jupyterlab/jupyter-collaboration/pull/614) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+- Upgrade jupyter-builder to v1.2.0 [#613](https://github.com/jupyterlab/jupyter-collaboration/pull/613) ([@krassowski](https://github.com/krassowski), [@jtpio](https://github.com/jtpio))
+- ci: drop the `|| <cmd> --lf` test retry [#612](https://github.com/jupyterlab/jupyter-collaboration/pull/612) ([@Carreau](https://github.com/Carreau), [@krassowski](https://github.com/krassowski))
+- Switch pre-commit to `language: system` [#609](https://github.com/jupyterlab/jupyter-collaboration/pull/609) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Upgrade jupyter-ydoc v4.0.0 & jupyterlab v4.6.0, use jupyter-builder [#606](https://github.com/jupyterlab/jupyter-collaboration/pull/606) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Migrate ESLint to v9 + adopt `@jupyter/eslint-plugin` [#602](https://github.com/jupyterlab/jupyter-collaboration/pull/602) ([@Darshan808](https://github.com/Darshan808), [@krassowski](https://github.com/krassowski))
+- Use jupyter-ydoc v4 [#587](https://github.com/jupyterlab/jupyter-collaboration/pull/587) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-05-11&to=2026-08-03&type=c))
+
+@Carreau ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ACarreau+updated%3A2026-05-11..2026-08-03&type=Issues)) | @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ADarshan808+updated%3A2026-05-11..2026-08-03&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-05-11..2026-08-03&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Ajtpio+updated%3A2026-05-11..2026-08-03&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-05-11..2026-08-03&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2026-05-11..2026-08-03&type=Issues)) | @MUFFANUJ ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AMUFFANUJ+updated%3A2026-05-11..2026-08-03&type=Issues)) | @trungleduc ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Atrungleduc+updated%3A2026-05-11..2026-08-03&type=Issues))
+
+## 5.0.0rc0
 
 No merged PRs
 
-<!-- <END NEW CHANGELOG ENTRY> -->
+## 5.0.0beta0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@5.0.0-alpha.0...ad9d03acd5cab71fce68a8f8479cdc99028a579b))
+
+### Enhancements made
+
+- Use jupyter-ydoc's `aset_progressively` [#607](https://github.com/jupyterlab/jupyter-collaboration/pull/607) ([@davidbrochart](https://github.com/davidbrochart), [@MUFFANUJ](https://github.com/MUFFANUJ), [@krassowski](https://github.com/krassowski))
+- Show dialog when document initialization times out [#596](https://github.com/jupyterlab/jupyter-collaboration/pull/596) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Add a "Show diff" option when an unresolvable conflict is detected on out of band change [#589](https://github.com/jupyterlab/jupyter-collaboration/pull/589) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart), [@jtpio](https://github.com/jtpio), [@martinRenou](https://github.com/martinRenou), [@trungleduc](https://github.com/trungleduc))
+
+### Bugs fixed
+
+- Start serving WebSocket after document initialization [#603](https://github.com/jupyterlab/jupyter-collaboration/pull/603) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Maintenance and upkeep improvements
+
+- Upgrade jupyter-builder to v1.2.0 [#613](https://github.com/jupyterlab/jupyter-collaboration/pull/613) ([@krassowski](https://github.com/krassowski), [@jtpio](https://github.com/jtpio))
+- ci: drop the `|| <cmd> --lf` test retry [#612](https://github.com/jupyterlab/jupyter-collaboration/pull/612) ([@Carreau](https://github.com/Carreau), [@krassowski](https://github.com/krassowski))
+- Switch pre-commit to `language: system` [#609](https://github.com/jupyterlab/jupyter-collaboration/pull/609) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Upgrade jupyter-ydoc v4.0.0 & jupyterlab v4.6.0, use jupyter-builder [#606](https://github.com/jupyterlab/jupyter-collaboration/pull/606) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Migrate ESLint to v9 + adopt `@jupyter/eslint-plugin` [#602](https://github.com/jupyterlab/jupyter-collaboration/pull/602) ([@Darshan808](https://github.com/Darshan808), [@krassowski](https://github.com/krassowski))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-06-09&to=2026-07-31&type=c))
+
+@Carreau ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ACarreau+updated%3A2026-06-09..2026-07-31&type=Issues)) | @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ADarshan808+updated%3A2026-06-09..2026-07-31&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-06-09..2026-07-31&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Ajtpio+updated%3A2026-06-09..2026-07-31&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-06-09..2026-07-31&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2026-06-09..2026-07-31&type=Issues)) | @MUFFANUJ ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AMUFFANUJ+updated%3A2026-06-09..2026-07-31&type=Issues)) | @trungleduc ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Atrungleduc+updated%3A2026-06-09..2026-07-31&type=Issues))
+
+## 5.0.0alpha0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@4.4.0...48fd7405d3e3cb74bbd4d7579eab7bcb4cc7e284))
+
+### Enhancements made
+
+- Reduce noisy monitor logs [#588](https://github.com/jupyterlab/jupyter-collaboration/pull/588) ([@Darshan808](https://github.com/Darshan808), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Configurable `session_store_path` [#586](https://github.com/jupyterlab/jupyter-collaboration/pull/586) ([@jtpio](https://github.com/jtpio), [@Darshan808](https://github.com/Darshan808), [@davidbrochart](https://github.com/davidbrochart))
+
+### Bugs fixed
+
+- Do not crash on out of band change when room is disconnected and ystore deleted (or no-op) [#584](https://github.com/jupyterlab/jupyter-collaboration/pull/584) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+
+### Maintenance and upkeep improvements
+
+- Use jupyter-ydoc v4 [#587](https://github.com/jupyterlab/jupyter-collaboration/pull/587) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-05-11&to=2026-06-09&type=c))
+
+@Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ADarshan808+updated%3A2026-05-11..2026-06-09&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-05-11..2026-06-09&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Ajtpio+updated%3A2026-05-11..2026-06-09&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-05-11..2026-06-09&type=Issues)) | @trungleduc ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Atrungleduc+updated%3A2026-05-11..2026-06-09&type=Issues))
+
+## 4.4.0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@4.3.0...c6978b434fc2bd1accb41a503ab1fac10496b949))
+
+### New features added
+
+- Make document provider pluggable [#558](https://github.com/jupyterlab/jupyter-collaboration/pull/558) ([@davidbrochart](https://github.com/davidbrochart), [@Copilot](https://github.com/Copilot), [@SylvainCorlay](https://github.com/SylvainCorlay), [@krassowski](https://github.com/krassowski), [@martinRenou](https://github.com/martinRenou))
+
+### Enhancements made
+
+- Side Panel: respect `avatar_url` [#582](https://github.com/jupyterlab/jupyter-collaboration/pull/582) ([@martinRenou](https://github.com/martinRenou), [@brichet](https://github.com/brichet), [@krassowski](https://github.com/krassowski))
+- Add `create: bool` argument to `get_document()` API [#569](https://github.com/jupyterlab/jupyter-collaboration/pull/569) ([@abbbe](https://github.com/abbbe), [@Darshan808](https://github.com/Darshan808), [@krassowski](https://github.com/krassowski), [@mediamead](https://github.com/mediamead))
+- Export editor facet to allow settings cursors from third party extensions [#562](https://github.com/jupyterlab/jupyter-collaboration/pull/562) ([@brichet](https://github.com/brichet), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Bugs fixed
+
+- Depend on `IDocumentManager` instead of fetching settings directly [#574](https://github.com/jupyterlab/jupyter-collaboration/pull/574) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Fix content duplication when document room goes away [#571](https://github.com/jupyterlab/jupyter-collaboration/pull/571) ([@krassowski](https://github.com/krassowski), [@Copilot](https://github.com/Copilot), [@SylvainCorlay](https://github.com/SylvainCorlay), [@davidbrochart](https://github.com/davidbrochart))
+- Fix the share button in the top area [#570](https://github.com/jupyterlab/jupyter-collaboration/pull/570) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet), [@davidbrochart](https://github.com/davidbrochart))
+
+### Maintenance and upkeep improvements
+
+- Align JupyterLab version in one more place [#581](https://github.com/jupyterlab/jupyter-collaboration/pull/581) ([@krassowski](https://github.com/krassowski), [@jtpio](https://github.com/jtpio))
+- Test using stable versions [#580](https://github.com/jupyterlab/jupyter-collaboration/pull/580) ([@krassowski](https://github.com/krassowski), [@brichet](https://github.com/brichet))
+- Update to the newer `check-jsonschema` pre-commit hook [#579](https://github.com/jupyterlab/jupyter-collaboration/pull/579) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Update to TypeScript 5.9 [#576](https://github.com/jupyterlab/jupyter-collaboration/pull/576) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Rename check release upload artifact [#575](https://github.com/jupyterlab/jupyter-collaboration/pull/575) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Require Python 3.10, update classifiers [#572](https://github.com/jupyterlab/jupyter-collaboration/pull/572) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Disable `postinstall` scripts [#565](https://github.com/jupyterlab/jupyter-collaboration/pull/565) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+- Update httpx-ws >=0.9.0 [#561](https://github.com/jupyterlab/jupyter-collaboration/pull/561) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-03-31&to=2026-05-11&type=c))
+
+@abbbe ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Aabbbe+updated%3A2026-03-31..2026-05-11&type=Issues)) | @brichet ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Abrichet+updated%3A2026-03-31..2026-05-11&type=Issues)) | @Copilot ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ACopilot+updated%3A2026-03-31..2026-05-11&type=Issues)) | @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ADarshan808+updated%3A2026-03-31..2026-05-11&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-03-31..2026-05-11&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Ajtpio+updated%3A2026-03-31..2026-05-11&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-03-31..2026-05-11&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2026-03-31..2026-05-11&type=Issues)) | @mediamead ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Amediamead+updated%3A2026-03-31..2026-05-11&type=Issues)) | @SylvainCorlay ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ASylvainCorlay+updated%3A2026-03-31..2026-05-11&type=Issues))
+
+## 4.4.0rc0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@4.3.0...c6978b434fc2bd1accb41a503ab1fac10496b949))
+
+### New features added
+
+- Make document provider pluggable [#558](https://github.com/jupyterlab/jupyter-collaboration/pull/558) ([@davidbrochart](https://github.com/davidbrochart), [@Copilot](https://github.com/Copilot), [@SylvainCorlay](https://github.com/SylvainCorlay), [@krassowski](https://github.com/krassowski), [@martinRenou](https://github.com/martinRenou))
+
+### Enhancements made
+
+- Side Panel: respect `avatar_url` [#582](https://github.com/jupyterlab/jupyter-collaboration/pull/582) ([@martinRenou](https://github.com/martinRenou), [@brichet](https://github.com/brichet), [@krassowski](https://github.com/krassowski))
+- Add `create: bool` argument to `get_document()` API [#569](https://github.com/jupyterlab/jupyter-collaboration/pull/569) ([@abbbe](https://github.com/abbbe), [@Darshan808](https://github.com/Darshan808), [@krassowski](https://github.com/krassowski), [@mediamead](https://github.com/mediamead))
+- Export editor facet to allow settings cursors from third party extensions [#562](https://github.com/jupyterlab/jupyter-collaboration/pull/562) ([@brichet](https://github.com/brichet), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Bugs fixed
+
+- Depend on `IDocumentManager` instead of fetching settings directly [#574](https://github.com/jupyterlab/jupyter-collaboration/pull/574) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Fix content duplication when document room goes away [#571](https://github.com/jupyterlab/jupyter-collaboration/pull/571) ([@krassowski](https://github.com/krassowski), [@Copilot](https://github.com/Copilot), [@SylvainCorlay](https://github.com/SylvainCorlay), [@davidbrochart](https://github.com/davidbrochart))
+- Fix the share button in the top area [#570](https://github.com/jupyterlab/jupyter-collaboration/pull/570) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet), [@davidbrochart](https://github.com/davidbrochart))
+
+### Maintenance and upkeep improvements
+
+- Align JupyterLab version in one more place [#581](https://github.com/jupyterlab/jupyter-collaboration/pull/581) ([@krassowski](https://github.com/krassowski), [@jtpio](https://github.com/jtpio))
+- Test using stable versions [#580](https://github.com/jupyterlab/jupyter-collaboration/pull/580) ([@krassowski](https://github.com/krassowski), [@brichet](https://github.com/brichet))
+- Update to the newer `check-jsonschema` pre-commit hook [#579](https://github.com/jupyterlab/jupyter-collaboration/pull/579) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Update to TypeScript 5.9 [#576](https://github.com/jupyterlab/jupyter-collaboration/pull/576) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Rename check release upload artifact [#575](https://github.com/jupyterlab/jupyter-collaboration/pull/575) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Require Python 3.10, update classifiers [#572](https://github.com/jupyterlab/jupyter-collaboration/pull/572) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Disable `postinstall` scripts [#565](https://github.com/jupyterlab/jupyter-collaboration/pull/565) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+- Update httpx-ws >=0.9.0 [#561](https://github.com/jupyterlab/jupyter-collaboration/pull/561) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-03-31&to=2026-05-08&type=c))
+
+@abbbe ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Aabbbe+updated%3A2026-03-31..2026-05-08&type=Issues)) | @brichet ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Abrichet+updated%3A2026-03-31..2026-05-08&type=Issues)) | @Copilot ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ACopilot+updated%3A2026-03-31..2026-05-08&type=Issues)) | @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ADarshan808+updated%3A2026-03-31..2026-05-08&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-03-31..2026-05-08&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Ajtpio+updated%3A2026-03-31..2026-05-08&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-03-31..2026-05-08&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2026-03-31..2026-05-08&type=Issues)) | @mediamead ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Amediamead+updated%3A2026-03-31..2026-05-08&type=Issues)) | @SylvainCorlay ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ASylvainCorlay+updated%3A2026-03-31..2026-05-08&type=Issues))
+
+## 4.4.0beta0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@4.4.0-alpha.0...c6978b434fc2bd1accb41a503ab1fac10496b949))
+
+### Enhancements made
+
+- Side Panel: respect `avatar_url` [#582](https://github.com/jupyterlab/jupyter-collaboration/pull/582) ([@martinRenou](https://github.com/martinRenou), [@brichet](https://github.com/brichet), [@krassowski](https://github.com/krassowski))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-05-04&to=2026-05-06&type=c))
+
+@brichet ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Abrichet+updated%3A2026-05-04..2026-05-06&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-05-04..2026-05-06&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2026-05-04..2026-05-06&type=Issues))
+
+## 4.4.0alpha0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@4.3.0...690496020ae8bce06f8edc52d6f57cdbbe0d2475))
+
+### New features added
+
+- Make document provider pluggable [#558](https://github.com/jupyterlab/jupyter-collaboration/pull/558) ([@davidbrochart](https://github.com/davidbrochart), [@Copilot](https://github.com/Copilot), [@SylvainCorlay](https://github.com/SylvainCorlay), [@krassowski](https://github.com/krassowski), [@martinRenou](https://github.com/martinRenou))
+
+### Enhancements made
+
+- Add `create: bool` argument to `get_document()` API [#569](https://github.com/jupyterlab/jupyter-collaboration/pull/569) ([@abbbe](https://github.com/abbbe), [@Darshan808](https://github.com/Darshan808), [@krassowski](https://github.com/krassowski), [@mediamead](https://github.com/mediamead))
+- Export editor facet to allow settings cursors from third party extensions [#562](https://github.com/jupyterlab/jupyter-collaboration/pull/562) ([@brichet](https://github.com/brichet), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Bugs fixed
+
+- Depend on `IDocumentManager` instead of fetching settings directly [#574](https://github.com/jupyterlab/jupyter-collaboration/pull/574) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Fix content duplication when document room goes away [#571](https://github.com/jupyterlab/jupyter-collaboration/pull/571) ([@krassowski](https://github.com/krassowski), [@Copilot](https://github.com/Copilot), [@SylvainCorlay](https://github.com/SylvainCorlay), [@davidbrochart](https://github.com/davidbrochart))
+- Fix the share button in the top area [#570](https://github.com/jupyterlab/jupyter-collaboration/pull/570) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet), [@davidbrochart](https://github.com/davidbrochart))
+
+### Maintenance and upkeep improvements
+
+- Align JupyterLab version in one more place [#581](https://github.com/jupyterlab/jupyter-collaboration/pull/581) ([@krassowski](https://github.com/krassowski), [@jtpio](https://github.com/jtpio))
+- Test using stable versions [#580](https://github.com/jupyterlab/jupyter-collaboration/pull/580) ([@krassowski](https://github.com/krassowski), [@brichet](https://github.com/brichet))
+- Update to the newer `check-jsonschema` pre-commit hook [#579](https://github.com/jupyterlab/jupyter-collaboration/pull/579) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Update to TypeScript 5.9 [#576](https://github.com/jupyterlab/jupyter-collaboration/pull/576) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Rename check release upload artifact [#575](https://github.com/jupyterlab/jupyter-collaboration/pull/575) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Require Python 3.10, update classifiers [#572](https://github.com/jupyterlab/jupyter-collaboration/pull/572) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Disable `postinstall` scripts [#565](https://github.com/jupyterlab/jupyter-collaboration/pull/565) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+- Update httpx-ws >=0.9.0 [#561](https://github.com/jupyterlab/jupyter-collaboration/pull/561) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-03-31&to=2026-05-04&type=c))
+
+@abbbe ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Aabbbe+updated%3A2026-03-31..2026-05-04&type=Issues)) | @brichet ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Abrichet+updated%3A2026-03-31..2026-05-04&type=Issues)) | @Copilot ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ACopilot+updated%3A2026-03-31..2026-05-04&type=Issues)) | @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ADarshan808+updated%3A2026-03-31..2026-05-04&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-03-31..2026-05-04&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Ajtpio+updated%3A2026-03-31..2026-05-04&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-03-31..2026-05-04&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2026-03-31..2026-05-04&type=Issues)) | @mediamead ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Amediamead+updated%3A2026-03-31..2026-05-04&type=Issues)) | @SylvainCorlay ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ASylvainCorlay+updated%3A2026-03-31..2026-05-04&type=Issues))
+
+## 4.3.0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@4.2.1...9293fa90884423049a812d8573e9d8737276d9cf))
+
+### Enhancements made
+
+- Improve UX for reconnecting after server restart [#548](https://github.com/jupyterlab/jupyter-collaboration/pull/548) ([@Darshan808](https://github.com/Darshan808), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Use jupyter-ydoc's `aget`/`aset` [#544](https://github.com/jupyterlab/jupyter-collaboration/pull/544) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Bugs fixed
+
+- Skip redundant `aset` on out-of-band changes [#556](https://github.com/jupyterlab/jupyter-collaboration/pull/556) ([@jordanhboxer](https://github.com/jordanhboxer), [@Hnasar](https://github.com/Hnasar), [@claude](https://github.com/claude), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Fix error handling on corrupted files [#550](https://github.com/jupyterlab/jupyter-collaboration/pull/550) ([@krassowski](https://github.com/krassowski), [@Copilot](https://github.com/Copilot), [@davidbrochart](https://github.com/davidbrochart))
+
+### Maintenance and upkeep improvements
+
+- Enable Ruff `E, F, I` rules and lint codebase [#553](https://github.com/jupyterlab/jupyter-collaboration/pull/553) ([@Darshan808](https://github.com/Darshan808), [@krassowski](https://github.com/krassowski))
+- Update snapshots after JupyterLab 4.5.6 release [#551](https://github.com/jupyterlab/jupyter-collaboration/pull/551) ([@krassowski](https://github.com/krassowski), [@Darshan808](https://github.com/Darshan808))
+- Disambiguate log messages [#543](https://github.com/jupyterlab/jupyter-collaboration/pull/543) ([@Carreau](https://github.com/Carreau), [@krassowski](https://github.com/krassowski))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-02-05&to=2026-03-31&type=c))
+
+@Carreau ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ACarreau+updated%3A2026-02-05..2026-03-31&type=Issues)) | @claude ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Aclaude+updated%3A2026-02-05..2026-03-31&type=Issues)) | @Copilot ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ACopilot+updated%3A2026-02-05..2026-03-31&type=Issues)) | @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ADarshan808+updated%3A2026-02-05..2026-03-31&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-02-05..2026-03-31&type=Issues)) | @Hnasar ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AHnasar+updated%3A2026-02-05..2026-03-31&type=Issues)) | @jordanhboxer ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Ajordanhboxer+updated%3A2026-02-05..2026-03-31&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-02-05..2026-03-31&type=Issues))
+
+## 4.3.0rc0
+
+No merged PRs
+
+## 4.3.0beta0
+
+No merged PRs
+
+## 4.3.0alpha0
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@4.2.1...9293fa90884423049a812d8573e9d8737276d9cf))
+
+### Enhancements made
+
+- Improve UX for reconnecting after server restart [#548](https://github.com/jupyterlab/jupyter-collaboration/pull/548) ([@Darshan808](https://github.com/Darshan808), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Use jupyter-ydoc's `aget`/`aset` [#544](https://github.com/jupyterlab/jupyter-collaboration/pull/544) ([@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+
+### Bugs fixed
+
+- Skip redundant `aset` on out-of-band changes [#556](https://github.com/jupyterlab/jupyter-collaboration/pull/556) ([@jordanhboxer](https://github.com/jordanhboxer), [@Hnasar](https://github.com/Hnasar), [@claude](https://github.com/claude), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Fix error handling on corrupted files [#550](https://github.com/jupyterlab/jupyter-collaboration/pull/550) ([@krassowski](https://github.com/krassowski), [@Copilot](https://github.com/Copilot), [@davidbrochart](https://github.com/davidbrochart))
+
+### Maintenance and upkeep improvements
+
+- Enable Ruff `E, F, I` rules and lint codebase [#553](https://github.com/jupyterlab/jupyter-collaboration/pull/553) ([@Darshan808](https://github.com/Darshan808), [@krassowski](https://github.com/krassowski))
+- Update snapshots after JupyterLab 4.5.6 release [#551](https://github.com/jupyterlab/jupyter-collaboration/pull/551) ([@krassowski](https://github.com/krassowski), [@Darshan808](https://github.com/Darshan808))
+- Disambiguate log messages [#543](https://github.com/jupyterlab/jupyter-collaboration/pull/543) ([@Carreau](https://github.com/Carreau), [@krassowski](https://github.com/krassowski))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2026-02-05&to=2026-03-27&type=c))
+
+@Carreau ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ACarreau+updated%3A2026-02-05..2026-03-27&type=Issues)) | @claude ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Aclaude+updated%3A2026-02-05..2026-03-27&type=Issues)) | @Copilot ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ACopilot+updated%3A2026-02-05..2026-03-27&type=Issues)) | @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ADarshan808+updated%3A2026-02-05..2026-03-27&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2026-02-05..2026-03-27&type=Issues)) | @Hnasar ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AHnasar+updated%3A2026-02-05..2026-03-27&type=Issues)) | @jordanhboxer ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Ajordanhboxer+updated%3A2026-02-05..2026-03-27&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2026-02-05..2026-03-27&type=Issues))
+
+## 4.2.1
+
+([Full Changelog](https://github.com/jupyterlab/jupyter-collaboration/compare/@jupyter/collaboration-extension@4.2.0...22cc16de10597e59a032675144d8d37a12c6d485))
+
+### Bugs fixed
+
+- Save immediately when triggering manual save [#540](https://github.com/jupyterlab/jupyter-collaboration/pull/540) ([@Carreau](https://github.com/Carreau), [@krassowski](https://github.com/krassowski))
+- Use `serverSettings` for API requests [#539](https://github.com/jupyterlab/jupyter-collaboration/pull/539) ([@krassowski](https://github.com/krassowski), [@jtpio](https://github.com/jtpio))
+
+### Maintenance and upkeep improvements
+
+- Add testing on Python 3.14 [#541](https://github.com/jupyterlab/jupyter-collaboration/pull/541) ([@Carreau](https://github.com/Carreau), [@krassowski](https://github.com/krassowski))
+- Update snapshots bot checkout and permission check [#536](https://github.com/jupyterlab/jupyter-collaboration/pull/536) ([@martinRenou](https://github.com/martinRenou), [@davidbrochart](https://github.com/davidbrochart), [@krassowski](https://github.com/krassowski))
+- Update shared link icon snapshot to fix UI tests [#534](https://github.com/jupyterlab/jupyter-collaboration/pull/534) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+- Improve file watcher cancellation message and increase test coverage [#533](https://github.com/jupyterlab/jupyter-collaboration/pull/533) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+- Fix tests hanging on CI due to pytest configured to turn warnings into errors [#531](https://github.com/jupyterlab/jupyter-collaboration/pull/531) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+- Add a test for file watcher cleanup after delay [#529](https://github.com/jupyterlab/jupyter-collaboration/pull/529) ([@krassowski](https://github.com/krassowski), [@davidbrochart](https://github.com/davidbrochart))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyterlab/jupyter-collaboration/graphs/contributors?from=2025-12-10&to=2026-02-05&type=c))
+
+@Carreau ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3ACarreau+updated%3A2025-12-10..2026-02-05&type=Issues)) | @davidbrochart ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Adavidbrochart+updated%3A2025-12-10..2026-02-05&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Ajtpio+updated%3A2025-12-10..2026-02-05&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3Akrassowski+updated%3A2025-12-10..2026-02-05&type=Issues)) | @martinRenou ([activity](https://github.com/search?q=repo%3Ajupyterlab%2Fjupyter-collaboration+involves%3AmartinRenou+updated%3A2025-12-10..2026-02-05&type=Issues))
+
+## 4.2.0
+
+No merged PRs
 
 ## 4.2.0rc0
 
